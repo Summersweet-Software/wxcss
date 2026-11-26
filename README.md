@@ -7,7 +7,8 @@
 > wxcss its not affiliated with the developers of WxWidgets or WxPython
 > It simply works _with_ WxPython and is a library to extend it. Thats it.
 > The developers of WxWidgets/WxPython will not assist you with bugs in this library.
-> Additionally:
+> <br>
+> Additionally: <br>
 > if you view this on pypi, the github is summersweet-software/wxcss. NOT skrulcik/wxcss.
 > the skrulcik repository is extremely old and is not related to this project.
 
