@@ -54,6 +54,29 @@ def all_classes_match(
     return all(incoming in get_css_classes(window) for incoming in incoming_classes)
 
 
+def apply_margin_sizer(window: wx.Window, sizer: wx.Sizer) -> CssWrappingSizer | None:
+    children = sizer.GetChildren()
+    for c, item in enumerate(children):
+        if item.IsWindow() and item.GetWindow().Id == window.Id:
+            window = item.GetWindow()
+            flags = item.GetFlag()
+            proportion = item.GetProportion()
+            border = item.GetBorder()
+            sizer.Remove(c)
+            new_item = CssWrappingSizer(window)
+            sizer.Insert(c, new_item, proportion, flags, border)
+            return new_item
+        if (
+            item.IsSizer()
+            and isinstance(item.Sizer, CssWrappingSizer)
+            and isinstance(item.Sizer._window, wx.Window)
+            and item.Sizer._window.Id == window.Id
+        ):
+            return item.Sizer
+
+    return None
+
+
 _FONT_WEIGHTS_MAP = {
     "normal": wx.FONTWEIGHT_NORMAL,
     "bold": wx.FONTWEIGHT_BOLD,
@@ -211,24 +234,8 @@ class ApplicationFunctions:
         if sizer is None:
             return
 
-        children = sizer.GetChildren()
-        for c, item in enumerate(children):
-            if item.IsWindow() and item.GetWindow().Id == window.Id:
-                window = item.GetWindow()
-                flags = item.GetFlag()
-                proportion = item.GetProportion()
-                border = item.GetBorder()
-                sizer.Remove(c)
-                new_item = CssWrappingSizer(window)
-                new_item.margin = value[0].value
-                sizer.Insert(c, new_item, proportion, flags, border)
-            if (
-                item.IsSizer()
-                and isinstance(item.Sizer, CssWrappingSizer)
-                and isinstance(item.Sizer._window, wx.Window)
-                and item.Sizer._window.Id == window.Id
-            ):
-                item.Sizer.margin = value[0].value
+        if (new_sizer := apply_margin_sizer(window, sizer)) is not None:
+            new_sizer.margin = value[0].value
 
     @simple_application_spec(DimensionValue)
     @staticmethod
@@ -242,24 +249,8 @@ class ApplicationFunctions:
         if sizer is None:
             return
 
-        children = sizer.GetChildren()
-        for c, item in enumerate(children):
-            if item.IsWindow() and item.GetWindow().Id == window.Id:
-                window = item.GetWindow()
-                flags = item.GetFlag()
-                proportion = item.GetProportion()
-                border = item.GetBorder()
-                sizer.Remove(c)
-                new_item = CssWrappingSizer(window)
-                new_item.margin_left = value[0].value
-                sizer.Insert(c, new_item, proportion, flags, border)
-            if (
-                item.IsSizer()
-                and isinstance(item.Sizer, CssWrappingSizer)
-                and isinstance(item.Sizer._window, wx.Window)
-                and item.Sizer._window.Id == window.Id
-            ):
-                item.Sizer.margin_left = value[0].value
+        if (new_sizer := apply_margin_sizer(window, sizer)) is not None:
+            new_sizer.margin_left = value[0].value
 
     @simple_application_spec(DimensionValue)
     @staticmethod
@@ -273,24 +264,8 @@ class ApplicationFunctions:
         if sizer is None:
             return
 
-        children = sizer.GetChildren()
-        for c, item in enumerate(children):
-            if item.IsWindow() and item.GetWindow().Id == window.Id:
-                window = item.GetWindow()
-                flags = item.GetFlag()
-                proportion = item.GetProportion()
-                border = item.GetBorder()
-                sizer.Remove(c)
-                new_item = CssWrappingSizer(window)
-                new_item.margin_right = value[0].value
-                sizer.Insert(c, new_item, proportion, flags, border)
-            if (
-                item.IsSizer()
-                and isinstance(item.Sizer, CssWrappingSizer)
-                and isinstance(item.Sizer._window, wx.Window)
-                and item.Sizer._window.Id == window.Id
-            ):
-                item.Sizer.margin_right = value[0].value
+        if (new_sizer := apply_margin_sizer(window, sizer)) is not None:
+            new_sizer.margin_right = value[0].value
 
     @simple_application_spec(DimensionValue)
     @staticmethod
@@ -304,24 +279,8 @@ class ApplicationFunctions:
         if sizer is None:
             return
 
-        children = sizer.GetChildren()
-        for c, item in enumerate(children):
-            if item.IsWindow() and item.GetWindow().Id == window.Id:
-                window = item.GetWindow()
-                flags = item.GetFlag()
-                proportion = item.GetProportion()
-                border = item.GetBorder()
-                sizer.Remove(c)
-                new_item = CssWrappingSizer(window)
-                new_item.margin_top = value[0].value
-                sizer.Insert(c, new_item, proportion, flags, border)
-            if (
-                item.IsSizer()
-                and isinstance(item.Sizer, CssWrappingSizer)
-                and isinstance(item.Sizer._window, wx.Window)
-                and item.Sizer._window.Id == window.Id
-            ):
-                item.Sizer.margin_top = value[0].value
+        if (new_sizer := apply_margin_sizer(window, sizer)) is not None:
+            new_sizer.margin_top = value[0].value
 
     @simple_application_spec(DimensionValue)
     @staticmethod
@@ -335,24 +294,8 @@ class ApplicationFunctions:
         if sizer is None:
             return
 
-        children = sizer.GetChildren()
-        for c, item in enumerate(children):
-            if item.IsWindow() and item.GetWindow().Id == window.Id:
-                window = item.GetWindow()
-                flags = item.GetFlag()
-                proportion = item.GetProportion()
-                border = item.GetBorder()
-                sizer.Remove(c)
-                new_item = CssWrappingSizer(window)
-                new_item.margin_bottom = value[0].value
-                sizer.Insert(c, new_item, proportion, flags, border)
-            if (
-                item.IsSizer()
-                and isinstance(item.Sizer, CssWrappingSizer)
-                and isinstance(item.Sizer._window, wx.Window)
-                and item.Sizer._window.Id == window.Id
-            ):
-                item.Sizer.margin_bottom = value[0].value
+        if (new_sizer := apply_margin_sizer(window, sizer)) is not None:
+            new_sizer.margin_bottom = value[0].value
 
     @simple_application_spec(DimensionValue)
     @staticmethod
