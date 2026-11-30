@@ -128,3 +128,13 @@ Window.some-class {
   border-width: 15px;
 }
 ```
+
+# planned
+
+- [x] faster margins and padding
+- [x] directional padding
+- [ ] float property
+- [ ] ability to set the wx.EXPAND flag via the `resize` css property
+- [ ] `inherit` value
+- [ ] text alignment
+- [ ] set proportion using `flex` property

@@ -78,26 +78,6 @@ class WxCssAutoCreated(NamedTuple):
     created_for: wx.Window
 
 
-# TODO: break this out into a dll so we can have a speedup [very slow code :(]
-def create_or_update_spacer(
-    sizer: wx.Sizer,
-    children: wx.SizerItemList,
-    index: int,
-    window: wx.Window,
-    value: int,
-):
-    if (
-        (len(children) - 1 > index)
-        and (children[index].IsSpacer())
-        and (type(children[index].UserData) == WxCssAutoCreated)
-        and (children[index].UserData.created_for is window)
-    ):
-        children[index].GetSpacer().Set(value, value)
-    else:
-        item = sizer.InsertSpacer(index, value)
-        item.SetUserData(WxCssAutoCreated(window))
-
-
 class ApplicationFunctions:
     """A Namespace containing all functions used for application if properties"""
 

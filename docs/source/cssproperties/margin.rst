@@ -1,13 +1,13 @@
 margin
 ========
 
-The :code:`margin` property works by applying spacers before and after elements.
-It currently only supports :code:`px` units.
+The :code:`margin` property works by applying a wrapping sizer around the window.
+This is a custom sizer. It currently only supports :code:`px` units.
 
 
-.. admonition:: Warning
+.. admonition:: Info
 
-    This property is laggy on a large-scale! It works by applying spacers where necessary!
+    In previous versions, this was marked laggy, this is no longer true!
 
 How To Use
 ------------
