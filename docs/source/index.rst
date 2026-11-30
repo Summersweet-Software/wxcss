@@ -75,3 +75,6 @@ Demo gif
     cssproperties/max-width.rst
     cssproperties/max-height.rst
 
+    cssproperties/flex.rst
+
+

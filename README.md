@@ -104,6 +104,8 @@ TextCtrl,
 StaticText {
   content: "some example text";
 
+  flex: 2; /* set proportion */
+
   /* These work great now! They are no longer slow!*/
   margin: 10px;
   margin-left: 10px;
@@ -112,6 +114,10 @@ StaticText {
   margin-bottom: 7px;
 
   padding: 20px;
+  padding-left: 10px;
+  padding-right: 12px;
+  padding-top: 10px;
+  padding-bottom: 7px;
 }
 
 /*classes and class element selectors are allowed. Combinators are not supported :( */
@@ -137,4 +143,4 @@ Window.some-class {
 - [ ] ability to set the wx.EXPAND flag via the `resize` css property
 - [ ] `inherit` value
 - [ ] text alignment
-- [ ] set proportion using `flex` property
+- [x] set proportion using `flex` property
