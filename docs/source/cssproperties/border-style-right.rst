@@ -1,7 +1,7 @@
-border-style-right
+border-right-style
 ==================
 
-The :code:`border-style-right` property works by setting :py:const:`wx.RIGHT | wx.BORDER_SIMPLE` flag for the given window.
+The :code:`border-right-style` property works by setting :py:const:`wx.RIGHT | wx.BORDER_SIMPLE` flag for the given window.
 It currently only supports :code:`px` units.
 
 Supported Styles
@@ -19,5 +19,5 @@ How To Use
 .. code-block:: css
 
     TextCtrl {
-        border-style-right: solid;
+        border-right-style: solid;
     }

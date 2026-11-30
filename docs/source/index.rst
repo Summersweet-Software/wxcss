@@ -8,7 +8,7 @@ within one or two pages of docs.
 
 The more pressing thing here is documentating which css properties are supported and allowed.
 
-Currently, we support around 30 css properties.
+Currently, we support around 33 css properties.
 Many of these are just variations on width, height, border, margins, and padding. There also exist font family, size, weight, style, and decoration properties.
 
 Demo gif
@@ -42,7 +42,8 @@ Demo gif
     cssproperties/font-size.rst
     cssproperties/font-weight.rst
     cssproperties/font-style.rst
-    cssproperties/font-decoration.rst
+    cssproperties/text-decoration.rst
+    cssproperties/text-align.rst
 
     cssproperties/color.rst
     cssproperties/background-color.rst
@@ -76,5 +77,6 @@ Demo gif
     cssproperties/max-height.rst
 
     cssproperties/flex.rst
+    cssproperties/align-self.rst
 
 

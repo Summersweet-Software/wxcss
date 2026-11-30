@@ -2,15 +2,15 @@ Window {
     background-color: #ffffff;
     color: #000000;  /* modifies "foreground" attribute" */
     font-family: papyrus;
-    /* font-weight: extra-bold; */
-    /* padding: 105px; */
-    /* margin: 10px; */
-    /* padding-left: 10px; */
-    /* border-width: 5px;
-    border-style: solid; */
-    /* margin-left: 0px; */
-    /* margin-left:100px; */
-    flex:1;
+    /* font-weight: extra-bold;
+    padding: 105px;
+    margin: 10px;
+    padding-left: 10px;
+    border-width: 5px;
+    border-style: solid;
+    margin-left: 0px;
+    margin-left:100px;
+    text-align: left; */
 }
 
 /*
@@ -19,17 +19,25 @@ Frame {
     max-width: -1px;
 } */
 
+/* SplitterWindow {
+    flex: 0;
+    max-width: 400px;
+} */
+
 Notebook {
     font-size: 10pt;
     font-weight: heavy;
     font-style: oblique;
     text-decoration: line-through;
-    flex: 2;
+    text-align: left;
+    /* max-width: 150px; */
+    /* flex: 0; */
 }
 
 StaticText {
     content: "example";
     flex: 2;
+    text-align: center;
 }
 
 TextCtrl.fingus {
@@ -38,7 +46,8 @@ TextCtrl.fingus {
     /* margin-top: 15px; */
     /* margin-left: 80px; */
     width: 100px;
-    flex: 50;
+    text-align: right;
+    flex: 5;
     /* border-width: 50px; */
     /* border-style: solid; */
 }

@@ -109,6 +109,21 @@ _FONT_STYLE_MAP = {
     "italic": wx.FONTSTYLE_ITALIC,
 }
 
+_ALIGNMENT_MAP = {
+    "start": wx.ALIGN_LEFT,
+    "end": wx.ALIGN_RIGHT,
+    "center": wx.ALIGN_CENTER,
+    "centre": wx.ALIGN_CENTER,
+    "left": wx.ALIGN_LEFT,
+    "right": wx.ALIGN_RIGHT,
+    "top": wx.ALIGN_TOP,
+    "bottom": wx.ALIGN_BOTTOM,
+    "center-horizontal": wx.ALIGN_CENTER_HORIZONTAL,
+    "center-vertical": wx.ALIGN_CENTER_VERTICAL,
+    "centre-horizontal": wx.ALIGN_CENTER_HORIZONTAL,
+    "centre-vertical": wx.ALIGN_CENTER_VERTICAL,
+}
+
 
 class WxCssAutoCreated(NamedTuple):
     created_for: wx.Window
@@ -437,12 +452,6 @@ class ApplicationFunctions:
     @simple_application_spec(Value)
     @staticmethod
     def apply_border_style(window: wx.Window, value: tuple[Value]):
-        if window.GetParent() is None:
-            return
-        sizer = window.GetParent().GetSizer()
-        if sizer is None:
-            return
-
         if value[0].value == "none":
             window.SetWindowStyleFlag(window.GetWindowStyleFlag() & ~(wx.ALL))
         else:
@@ -453,12 +462,6 @@ class ApplicationFunctions:
     @simple_application_spec(Value)
     @staticmethod
     def apply_border_top_style(window: wx.Window, value: tuple[Value]):
-        if window.GetParent() is None:
-            return
-        sizer = window.GetParent().GetSizer()
-        if sizer is None:
-            return
-
         if value[0].value == "none":
             window.SetWindowStyleFlag(window.GetWindowStyleFlag() & ~(wx.TOP))
         else:
@@ -469,12 +472,6 @@ class ApplicationFunctions:
     @simple_application_spec(Value)
     @staticmethod
     def apply_border_bottom_style(window: wx.Window, value: tuple[Value]):
-        if window.GetParent() is None:
-            return
-        sizer = window.GetParent().GetSizer()
-        if sizer is None:
-            return
-
         if value[0].value == "none":
             window.SetWindowStyleFlag(window.GetWindowStyleFlag() & ~(wx.BOTTOM))
         else:
@@ -485,12 +482,6 @@ class ApplicationFunctions:
     @simple_application_spec(Value)
     @staticmethod
     def apply_border_left_style(window: wx.Window, value: tuple[Value]):
-        if window.GetParent() is None:
-            return
-        sizer = window.GetParent().GetSizer()
-        if sizer is None:
-            return
-
         if value[0].value == "none":
             window.SetWindowStyleFlag(window.GetWindowStyleFlag() & ~(wx.LEFT))
         else:
@@ -501,12 +492,6 @@ class ApplicationFunctions:
     @simple_application_spec(Value)
     @staticmethod
     def apply_border_right_style(window: wx.Window, value: tuple[Value]):
-        if window.GetParent() is None:
-            return
-        sizer = window.GetParent().GetSizer()
-        if sizer is None:
-            return
-
         if value[0].value == "none":
             window.SetWindowStyleFlag(window.GetWindowStyleFlag() & ~(wx.RIGHT))
         else:
@@ -528,6 +513,35 @@ class ApplicationFunctions:
 
         for c, item in find_sizer_item(sizer, window):
             item.SetProportion(value[0].value)
+
+    @simple_application_spec(Value)
+    @staticmethod
+    def apply_align_self(window: wx.Window, value: tuple[Value]):
+        if window.GetParent() is None:
+            return
+        sizer = window.GetParent().GetSizer()
+        if sizer is None:
+            return
+
+        if value[0].value not in _ALIGNMENT_MAP.keys():
+            raise ValueError("Invalid align-self value.")
+
+        for c, item in find_sizer_item(sizer, window):
+            item.SetFlag(item.Flag & ~(wx.ALIGN_MASK) | _ALIGNMENT_MAP[value[0].value])
+
+    @simple_application_spec(Value)
+    @staticmethod
+    def apply_text_align(window: wx.Window, value: tuple[Value]):
+        if value[0].value not in _ALIGNMENT_MAP.keys():
+            raise ValueError("Invalid text-align value.")
+
+        if value[0].value == "none":
+            window.SetWindowStyleFlag(window.GetWindowStyleFlag() & ~(wx.ALIGN_MASK))
+        else:
+            window.SetWindowStyleFlag(
+                window.GetWindowStyleFlag() & ~(wx.ALIGN_MASK)
+                | _ALIGNMENT_MAP[value[0].value]
+            )
 
     _mapping = {
         "background-color": apply_background_color,
@@ -561,6 +575,8 @@ class ApplicationFunctions:
         "border-left-style": apply_border_left_style,
         "border-right-style": apply_border_right_style,
         "flex": apply_flex,
+        "align-self": apply_align_self,
+        "text-align": apply_text_align,
     }
 
 

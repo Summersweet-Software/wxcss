@@ -1,4 +1,4 @@
-font-decoration
+text-decoration
 =================
 
 There are a few different allowed font-decoration specifiers. I will list them all.
@@ -17,5 +17,5 @@ How To Use
 .. code-block:: css
 
     Notebook {
-        font-decoration: underline line-through;
+        text-decoration: underline line-through;
     }
