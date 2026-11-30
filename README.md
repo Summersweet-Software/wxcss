@@ -147,3 +147,5 @@ Window.some-class {
 - [ ] `inherit` value
 - [x] text alignment
 - [x] set proportion using `flex` property
+- [ ] additional flags for certain windows. Example `--notebook-flags: fixed-width top;` (applies `NB_FIXEDWIDTH` and `NB_TOP`)
+- [ ] keep track of and implement variables.
