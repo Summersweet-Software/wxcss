@@ -2,39 +2,9 @@
 Contains code for fancy sizers which wrap the default sizer behaviors
 """
 
-from dataclasses import dataclass
-import itertools
-from typing import Any, Final, overload
+from typing import Final
 
 import wx
-
-
-@dataclass
-class CssWrappingSizerData:
-    """User data attribute applied to each attribute to make life easier."""
-
-    _DEFAULT_MARGIN: Final[int] = 0
-
-    margin_left: int = _DEFAULT_MARGIN
-    margin_right: int = _DEFAULT_MARGIN
-    margin_top: int = _DEFAULT_MARGIN
-    margin_bottom: int = _DEFAULT_MARGIN
-
-    @property
-    def margin(self) -> int:
-        return min(
-            self.margin_left, self.margin_right, self.margin_top, self.margin_bottom
-        )
-
-    @margin.setter
-    def margin(self, value: int):
-        self.set_margin(value)
-
-    def set_margin(self, value: int):
-        self.margin_left = value
-        self.margin_right = value
-        self.margin_top = value
-        self.margin_bottom = value
 
 
 class CssWrappingSizer(wx.Sizer):
