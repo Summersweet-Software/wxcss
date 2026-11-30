@@ -104,12 +104,12 @@ TextCtrl,
 StaticText {
   content: "some example text";
 
-  /*The following are very laggy!
-    I plan to make these use cython or c for a speedup if possible
-  */
+  /* These work great now! They are no longer slow!*/
   margin: 10px;
   margin-left: 10px;
   margin-right: 12px;
+  margin-top: 10px;
+  margin-bottom: 7px;
 
   padding: 20px;
 }

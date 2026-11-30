@@ -245,6 +245,7 @@ class ApplicationFunctions:
             if (
                 item.IsSizer()
                 and isinstance(item.Sizer, CssWrappingSizer)
+                and isinstance(item.Sizer._window, wx.Window)
                 and item.Sizer._window.Id == window.Id
             ):
                 item.Sizer.margin = value[0].value
@@ -275,6 +276,7 @@ class ApplicationFunctions:
             if (
                 item.IsSizer()
                 and isinstance(item.Sizer, CssWrappingSizer)
+                and isinstance(item.Sizer._window, wx.Window)
                 and item.Sizer._window.Id == window.Id
             ):
                 item.Sizer.margin_left = value[0].value
@@ -305,6 +307,7 @@ class ApplicationFunctions:
             if (
                 item.IsSizer()
                 and isinstance(item.Sizer, CssWrappingSizer)
+                and isinstance(item.Sizer._window, wx.Window)
                 and item.Sizer._window.Id == window.Id
             ):
                 item.Sizer.margin_right = value[0].value
@@ -335,6 +338,7 @@ class ApplicationFunctions:
             if (
                 item.IsSizer()
                 and isinstance(item.Sizer, CssWrappingSizer)
+                and isinstance(item.Sizer._window, wx.Window)
                 and item.Sizer._window.Id == window.Id
             ):
                 item.Sizer.margin_top = value[0].value
@@ -365,6 +369,7 @@ class ApplicationFunctions:
             if (
                 item.IsSizer()
                 and isinstance(item.Sizer, CssWrappingSizer)
+                and isinstance(item.Sizer._window, wx.Window)
                 and item.Sizer._window.Id == window.Id
             ):
                 item.Sizer.margin_bottom = value[0].value
@@ -380,6 +385,58 @@ class ApplicationFunctions:
 
         new_sizer = CssWrappingSizer(sizer)
         new_sizer.margin = value[0].value
+        window.SetSizer(new_sizer, deleteOld=False)
+
+    @simple_application_spec(DimensionValue)
+    @staticmethod
+    def apply_padding_left(window: wx.Window, value: tuple[DimensionValue]):
+        if value[0].dimension != "px":
+            raise TypeError(value[0].value, "Expected value in px units")
+        sizer = window.GetSizer()
+        if sizer is None:
+            return
+
+        new_sizer = CssWrappingSizer(sizer)
+        new_sizer.margin_left = value[0].value
+        window.SetSizer(new_sizer, deleteOld=False)
+
+    @simple_application_spec(DimensionValue)
+    @staticmethod
+    def apply_padding_right(window: wx.Window, value: tuple[DimensionValue]):
+        if value[0].dimension != "px":
+            raise TypeError(value[0].value, "Expected value in px units")
+        sizer = window.GetSizer()
+        if sizer is None:
+            return
+
+        new_sizer = CssWrappingSizer(sizer)
+        new_sizer.margin_right = value[0].value
+        window.SetSizer(new_sizer, deleteOld=False)
+
+    @simple_application_spec(DimensionValue)
+    @staticmethod
+    def apply_padding_top(window: wx.Window, value: tuple[DimensionValue]):
+        if value[0].dimension != "px":
+            raise TypeError(value[0].value, "Expected value in px units")
+        sizer = window.GetSizer()
+        if sizer is None:
+            return
+
+        new_sizer = CssWrappingSizer(sizer)
+        new_sizer.margin_top = value[0].value
+        window.SetSizer(new_sizer, deleteOld=False)
+
+    @simple_application_spec(DimensionValue)
+    @staticmethod
+    def apply_padding_bottom(window: wx.Window, value: tuple[DimensionValue]):
+        if value[0].dimension != "px":
+            raise TypeError(value[0].value, "Expected value in px units")
+        sizer = window.GetSizer()
+        if sizer is None:
+            return
+
+        new_sizer = CssWrappingSizer(sizer)
+        new_sizer.margin_bottom = value[0].value
         window.SetSizer(new_sizer, deleteOld=False)
 
     @simple_application_spec(DimensionValue)
@@ -560,6 +617,10 @@ class ApplicationFunctions:
         "margin-top": apply_margin_top,
         "margin-bottom": apply_margin_bottom,
         "padding": apply_padding,
+        "padding-left": apply_padding_left,
+        "padding-right": apply_padding_right,
+        "padding-top": apply_padding_top,
+        "padding-bottom": apply_padding_bottom,
         "max-width": apply_max_width,
         "max-height": apply_max_height,
         "min-width": apply_min_width,
