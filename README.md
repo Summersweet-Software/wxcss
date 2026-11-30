@@ -137,4 +137,4 @@ Window.some-class {
 - [ ] ability to set the wx.EXPAND flag via the `resize` css property
 - [ ] `inherit` value
 - [ ] text alignment
-- [ ] set proportion using `flex` property
+- [x] set proportion using `flex` property

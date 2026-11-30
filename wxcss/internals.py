@@ -54,6 +54,19 @@ def all_classes_match(
     return all(incoming in get_css_classes(window) for incoming in incoming_classes)
 
 
+def find_sizer_item(sizer: wx.Sizer, window: wx.Window):
+    for c, item in enumerate(sizer.Children):
+        if item.IsWindow() and item.GetWindow().Id == window.Id:
+            yield c, item
+        if (
+            item.IsSizer()
+            and isinstance(item.Sizer, CssWrappingSizer)
+            and isinstance(item.Sizer._window, wx.Window)
+            and item.Sizer._window.Id == window.Id
+        ):
+            yield c, item
+
+
 def apply_margin_sizer(window: wx.Window, sizer: wx.Sizer) -> CssWrappingSizer | None:
     children = sizer.GetChildren()
     for c, item in enumerate(children):
@@ -417,11 +430,9 @@ class ApplicationFunctions:
         if sizer is None:
             return
 
-        children = sizer.GetChildren()
-        for c, item in enumerate(children):
-            if item.IsWindow() and item.GetWindow().Id == window.Id:
-                item.SetBorder(value[0].value)
-                break
+        for c, item in find_sizer_item(sizer, window):
+            item.SetBorder(value[0].value)
+            break
 
     @simple_application_spec(Value)
     @staticmethod
@@ -432,16 +443,12 @@ class ApplicationFunctions:
         if sizer is None:
             return
 
-        children = sizer.GetChildren()
-        for c, item in enumerate(children):
-            if item.IsWindow() and item.GetWindow().Id == window.Id:
-                if value[0].value == "none":
-                    window.SetWindowStyleFlag(window.GetWindowStyleFlag() & ~(wx.ALL))
-                else:
-                    window.SetWindowStyleFlag(
-                        window.GetWindowStyleFlag() | wx.SIMPLE_BORDER | wx.ALL
-                    )
-                break
+        if value[0].value == "none":
+            window.SetWindowStyleFlag(window.GetWindowStyleFlag() & ~(wx.ALL))
+        else:
+            window.SetWindowStyleFlag(
+                window.GetWindowStyleFlag() | wx.SIMPLE_BORDER | wx.ALL
+            )
 
     @simple_application_spec(Value)
     @staticmethod
@@ -452,16 +459,12 @@ class ApplicationFunctions:
         if sizer is None:
             return
 
-        children = sizer.GetChildren()
-        for c, item in enumerate(children):
-            if item.IsWindow() and item.GetWindow().Id == window.Id:
-                if value[0].value == "none":
-                    window.SetWindowStyleFlag(window.GetWindowStyleFlag() & ~(wx.TOP))
-                else:
-                    window.SetWindowStyleFlag(
-                        window.GetWindowStyleFlag() | wx.SIMPLE_BORDER | wx.TOP
-                    )
-                break
+        if value[0].value == "none":
+            window.SetWindowStyleFlag(window.GetWindowStyleFlag() & ~(wx.TOP))
+        else:
+            window.SetWindowStyleFlag(
+                window.GetWindowStyleFlag() | wx.SIMPLE_BORDER | wx.TOP
+            )
 
     @simple_application_spec(Value)
     @staticmethod
@@ -472,18 +475,12 @@ class ApplicationFunctions:
         if sizer is None:
             return
 
-        children = sizer.GetChildren()
-        for c, item in enumerate(children):
-            if item.IsWindow() and item.GetWindow().Id == window.Id:
-                if value[0].value == "none":
-                    window.SetWindowStyleFlag(
-                        window.GetWindowStyleFlag() & ~(wx.BOTTOM)
-                    )
-                else:
-                    window.SetWindowStyleFlag(
-                        window.GetWindowStyleFlag() | wx.SIMPLE_BORDER | wx.BOTTOM
-                    )
-                break
+        if value[0].value == "none":
+            window.SetWindowStyleFlag(window.GetWindowStyleFlag() & ~(wx.BOTTOM))
+        else:
+            window.SetWindowStyleFlag(
+                window.GetWindowStyleFlag() | wx.SIMPLE_BORDER | wx.BOTTOM
+            )
 
     @simple_application_spec(Value)
     @staticmethod
@@ -494,16 +491,12 @@ class ApplicationFunctions:
         if sizer is None:
             return
 
-        children = sizer.GetChildren()
-        for c, item in enumerate(children):
-            if item.IsWindow() and item.GetWindow().Id == window.Id:
-                if value[0].value == "none":
-                    window.SetWindowStyleFlag(window.GetWindowStyleFlag() & ~(wx.LEFT))
-                else:
-                    window.SetWindowStyleFlag(
-                        window.GetWindowStyleFlag() | wx.SIMPLE_BORDER | wx.LEFT
-                    )
-                break
+        if value[0].value == "none":
+            window.SetWindowStyleFlag(window.GetWindowStyleFlag() & ~(wx.LEFT))
+        else:
+            window.SetWindowStyleFlag(
+                window.GetWindowStyleFlag() | wx.SIMPLE_BORDER | wx.LEFT
+            )
 
     @simple_application_spec(Value)
     @staticmethod
@@ -514,16 +507,27 @@ class ApplicationFunctions:
         if sizer is None:
             return
 
-        children = sizer.GetChildren()
-        for c, item in enumerate(children):
-            if item.IsWindow() and item.GetWindow().Id == window.Id:
-                if value[0].value == "none":
-                    window.SetWindowStyleFlag(window.GetWindowStyleFlag() & ~(wx.RIGHT))
-                else:
-                    window.SetWindowStyleFlag(
-                        window.GetWindowStyleFlag() | wx.SIMPLE_BORDER | wx.RIGHT
-                    )
-                break
+        if value[0].value == "none":
+            window.SetWindowStyleFlag(window.GetWindowStyleFlag() & ~(wx.RIGHT))
+        else:
+            window.SetWindowStyleFlag(
+                window.GetWindowStyleFlag() | wx.SIMPLE_BORDER | wx.RIGHT
+            )
+
+    @simple_application_spec(DimensionValue)
+    @staticmethod
+    def apply_flex(window: wx.Window, value: tuple[DimensionValue]):
+        if value[0].dimension is not None:
+            raise TypeError(value[0].value, "Expected raw number")
+
+        if window.GetParent() is None:
+            return
+        sizer = window.GetParent().GetSizer()
+        if sizer is None:
+            return
+
+        for c, item in find_sizer_item(sizer, window):
+            item.SetProportion(value[0].value)
 
     _mapping = {
         "background-color": apply_background_color,
@@ -556,6 +560,7 @@ class ApplicationFunctions:
         "border-bottom-style": apply_border_bottom_style,
         "border-left-style": apply_border_left_style,
         "border-right-style": apply_border_right_style,
+        "flex": apply_flex,
     }
 
 
