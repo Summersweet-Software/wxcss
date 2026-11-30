@@ -1,19 +1,19 @@
 padding
-=========
+==============
 
-The :code:`padding` property works by applying spacers at the beginning and end of the window's sizer.
-It currently only supports :code:`px` units.
+The :code:`padding` property works by applying a wrapping sizer around the window's sizer.
+This is a custom sizer. It currently only supports :code:`px` units.
 
 
-.. admonition:: Warning
+.. admonition:: Info
 
-    This property is laggy on a large-scale! It works by applying spacers where necessary!
+    In previous versions, this was marked laggy, this is no longer true!
 
 How To Use
 ------------
 
 .. code-block:: css
 
-    Notebook {
+    Frame {
         padding: 10px;
     }

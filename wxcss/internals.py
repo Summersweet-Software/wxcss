@@ -10,6 +10,8 @@ from cssutils.css import (
 )
 import wx
 
+from wxcss.sizer import CssWrappingSizer
+
 
 class CustomizedCSSElementClass(Protocol):
     """A class with a customized CSS element selector name"""
@@ -52,6 +54,29 @@ def all_classes_match(
     return all(incoming in get_css_classes(window) for incoming in incoming_classes)
 
 
+def apply_margin_sizer(window: wx.Window, sizer: wx.Sizer) -> CssWrappingSizer | None:
+    children = sizer.GetChildren()
+    for c, item in enumerate(children):
+        if item.IsWindow() and item.GetWindow().Id == window.Id:
+            window = item.GetWindow()
+            flags = item.GetFlag()
+            proportion = item.GetProportion()
+            border = item.GetBorder()
+            sizer.Remove(c)
+            new_item = CssWrappingSizer(window)
+            sizer.Insert(c, new_item, proportion, flags, border)
+            return new_item
+        if (
+            item.IsSizer()
+            and isinstance(item.Sizer, CssWrappingSizer)
+            and isinstance(item.Sizer._window, wx.Window)
+            and item.Sizer._window.Id == window.Id
+        ):
+            return item.Sizer
+
+    return None
+
+
 _FONT_WEIGHTS_MAP = {
     "normal": wx.FONTWEIGHT_NORMAL,
     "bold": wx.FONTWEIGHT_BOLD,
@@ -74,26 +99,6 @@ _FONT_STYLE_MAP = {
 
 class WxCssAutoCreated(NamedTuple):
     created_for: wx.Window
-
-
-# TODO: break this out into a dll so we can have a speedup [very slow code :(]
-def create_or_update_spacer(
-    sizer: wx.Sizer,
-    children: wx.SizerItemList,
-    index: int,
-    window: wx.Window,
-    value: int,
-):
-    if (
-        (len(children) - 1 > index)
-        and (children[index].IsSpacer())
-        and (type(children[index].UserData) == WxCssAutoCreated)
-        and (children[index].UserData.created_for is window)
-    ):
-        children[index].GetSpacer().Set(value, value)
-    else:
-        item = sizer.InsertSpacer(index, value)
-        item.SetUserData(WxCssAutoCreated(window))
 
 
 class ApplicationFunctions:
@@ -225,18 +230,12 @@ class ApplicationFunctions:
 
         if window.GetParent() is None:
             return
-        sizer = window.GetParent().GetSizer()
+        sizer = window.GetParent().Sizer
         if sizer is None:
             return
 
-        children = sizer.GetChildren()
-        for c, item in enumerate(children):
-            if item.IsWindow() and item.GetWindow().Id == window.Id:
-                # apply or update right margin
-                create_or_update_spacer(sizer, children, c + 1, window, value[0].value)
-                # apply or update left margin
-                create_or_update_spacer(sizer, children, c - 1, window, value[0].value)
-                break
+        if (new_sizer := apply_margin_sizer(window, sizer)) is not None:
+            new_sizer.margin = value[0].value
 
     @simple_application_spec(DimensionValue)
     @staticmethod
@@ -246,15 +245,12 @@ class ApplicationFunctions:
 
         if window.GetParent() is None:
             return
-        sizer = window.GetParent().GetSizer()
+        sizer = window.GetParent().Sizer
         if sizer is None:
             return
 
-        children = sizer.GetChildren()
-        for c, item in enumerate(children):
-            if item.IsWindow() and item.GetWindow().Id == window.Id:
-                create_or_update_spacer(sizer, children, c - 1, window, value[0].value)
-                break
+        if (new_sizer := apply_margin_sizer(window, sizer)) is not None:
+            new_sizer.margin_left = value[0].value
 
     @simple_application_spec(DimensionValue)
     @staticmethod
@@ -264,15 +260,42 @@ class ApplicationFunctions:
 
         if window.GetParent() is None:
             return
-        sizer = window.GetParent().GetSizer()
+        sizer = window.GetParent().Sizer
         if sizer is None:
             return
 
-        children = sizer.GetChildren()
-        for c, item in enumerate(children):
-            if item.IsWindow() and item.GetWindow().Id == window.Id:
-                create_or_update_spacer(sizer, children, c + 1, window, value[0].value)
-                break
+        if (new_sizer := apply_margin_sizer(window, sizer)) is not None:
+            new_sizer.margin_right = value[0].value
+
+    @simple_application_spec(DimensionValue)
+    @staticmethod
+    def apply_margin_top(window: wx.Window, value: tuple[DimensionValue]):
+        if value[0].dimension != "px":
+            raise TypeError(value[0].value, "Expected value in px units")
+
+        if window.GetParent() is None:
+            return
+        sizer = window.GetParent().Sizer
+        if sizer is None:
+            return
+
+        if (new_sizer := apply_margin_sizer(window, sizer)) is not None:
+            new_sizer.margin_top = value[0].value
+
+    @simple_application_spec(DimensionValue)
+    @staticmethod
+    def apply_margin_bottom(window: wx.Window, value: tuple[DimensionValue]):
+        if value[0].dimension != "px":
+            raise TypeError(value[0].value, "Expected value in px units")
+
+        if window.GetParent() is None:
+            return
+        sizer = window.GetParent().Sizer
+        if sizer is None:
+            return
+
+        if (new_sizer := apply_margin_sizer(window, sizer)) is not None:
+            new_sizer.margin_bottom = value[0].value
 
     @simple_application_spec(DimensionValue)
     @staticmethod
@@ -282,16 +305,62 @@ class ApplicationFunctions:
         sizer = window.GetSizer()
         if sizer is None:
             return
-        children = sizer.GetChildren()
-        if len(children) > 0:
-            # Insert at beginning if entry does not exist
-            create_or_update_spacer(sizer, children, 0, window, value[0].value)
 
-            # insert at end if entry doesnt exist
-            create_or_update_spacer(sizer, children, -1, window, value[0].value)
-        else:
-            item = sizer.AddSpacer(value[0].value)
-            item.SetUserData(WxCssAutoCreated(window))
+        new_sizer = CssWrappingSizer(sizer)
+        new_sizer.margin = value[0].value
+        window.SetSizer(new_sizer, deleteOld=False)
+
+    @simple_application_spec(DimensionValue)
+    @staticmethod
+    def apply_padding_left(window: wx.Window, value: tuple[DimensionValue]):
+        if value[0].dimension != "px":
+            raise TypeError(value[0].value, "Expected value in px units")
+        sizer = window.GetSizer()
+        if sizer is None:
+            return
+
+        new_sizer = CssWrappingSizer(sizer)
+        new_sizer.margin_left = value[0].value
+        window.SetSizer(new_sizer, deleteOld=False)
+
+    @simple_application_spec(DimensionValue)
+    @staticmethod
+    def apply_padding_right(window: wx.Window, value: tuple[DimensionValue]):
+        if value[0].dimension != "px":
+            raise TypeError(value[0].value, "Expected value in px units")
+        sizer = window.GetSizer()
+        if sizer is None:
+            return
+
+        new_sizer = CssWrappingSizer(sizer)
+        new_sizer.margin_right = value[0].value
+        window.SetSizer(new_sizer, deleteOld=False)
+
+    @simple_application_spec(DimensionValue)
+    @staticmethod
+    def apply_padding_top(window: wx.Window, value: tuple[DimensionValue]):
+        if value[0].dimension != "px":
+            raise TypeError(value[0].value, "Expected value in px units")
+        sizer = window.GetSizer()
+        if sizer is None:
+            return
+
+        new_sizer = CssWrappingSizer(sizer)
+        new_sizer.margin_top = value[0].value
+        window.SetSizer(new_sizer, deleteOld=False)
+
+    @simple_application_spec(DimensionValue)
+    @staticmethod
+    def apply_padding_bottom(window: wx.Window, value: tuple[DimensionValue]):
+        if value[0].dimension != "px":
+            raise TypeError(value[0].value, "Expected value in px units")
+        sizer = window.GetSizer()
+        if sizer is None:
+            return
+
+        new_sizer = CssWrappingSizer(sizer)
+        new_sizer.margin_bottom = value[0].value
+        window.SetSizer(new_sizer, deleteOld=False)
 
     @simple_application_spec(DimensionValue)
     @staticmethod
@@ -325,16 +394,16 @@ class ApplicationFunctions:
     def apply_width(window: wx.Window, value: tuple[DimensionValue]):
         if value[0].dimension != "px":
             raise TypeError(value[0].value, "Expected value in px units")
-        x, y = window.GetPositionTuple()
-        window.SetDimensions(x, y, value[0].value, window.GetSize().Height)
+        # x, y = window.GetPositionTuple()
+        window.SetSize(value[0].value, window.GetSize().Height)
 
     @simple_application_spec(DimensionValue)
     @staticmethod
     def apply_height(window: wx.Window, value: tuple[DimensionValue]):
         if value[0].dimension != "px":
             raise TypeError(value[0].value, "Expected value in px units")
-        x, y = window.GetPositionTuple()
-        window.SetDimensions(x, y, window.GetSize().Width, value[0].value)
+        # x, y = window.GetPositionTuple()
+        window.SetSize(window.GetSize().Width, value[0].value)
 
     @simple_application_spec(DimensionValue)
     @staticmethod
@@ -468,7 +537,13 @@ class ApplicationFunctions:
         "margin": apply_margin,
         "margin-left": apply_margin_left,
         "margin-right": apply_margin_right,
+        "margin-top": apply_margin_top,
+        "margin-bottom": apply_margin_bottom,
         "padding": apply_padding,
+        "padding-left": apply_padding_left,
+        "padding-right": apply_padding_right,
+        "padding-top": apply_padding_top,
+        "padding-bottom": apply_padding_bottom,
         "max-width": apply_max_width,
         "max-height": apply_max_height,
         "min-width": apply_min_width,
