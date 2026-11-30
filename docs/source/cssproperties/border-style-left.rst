@@ -1,7 +1,7 @@
-border-style-left
+border-left-style
 ==================
 
-The :code:`border-style-left` property works by setting :py:const:`wx.LEFT | wx.BORDER_SIMPLE` flag for the given window.
+The :code:`border-left-style` property works by setting :py:const:`wx.LEFT | wx.BORDER_SIMPLE` flag for the given window.
 It currently only supports :code:`px` units.
 
 Supported Styles
@@ -19,5 +19,5 @@ How To Use
 .. code-block:: css
 
     TextCtrl {
-        border-style-left: solid;
+        border-left-style: solid;
     }

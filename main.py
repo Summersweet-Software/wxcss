@@ -65,7 +65,7 @@ class MyFrame(wx.Frame):
         )
 
         self.notebook_1_pane_1 = wx.Panel(self.notebook_1, wx.ID_ANY)
-        self.notebook_1.AddPage(self.notebook_1_pane_1, "notebook_1_pane_1")
+        self.notebook_1.AddPage(self.notebook_1_pane_1, "florp")
         self.panel_3 = wx.Panel(self.window_2, wx.ID_ANY)
 
         sizer_3 = wx.BoxSizer(wx.HORIZONTAL)

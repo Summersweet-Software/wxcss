@@ -1,7 +1,7 @@
-border-style-bottom
+border-bottom-style
 ==================
 
-The :code:`border-style-bottom` property works by setting :py:const:`wx.BOTTOM | wx.BORDER_SIMPLE` flag for the given window.
+The :code:`border-bottom-style` property works by setting :py:const:`wx.BOTTOM | wx.BORDER_SIMPLE` flag for the given window.
 It currently only supports :code:`px` units.
 
 Supported Styles
@@ -19,5 +19,5 @@ How To Use
 .. code-block:: css
 
     TextCtrl {
-        border-style-bottom: solid;
+        border-bottom-style: solid;
     }

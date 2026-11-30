@@ -12,7 +12,7 @@
 > if you view this on pypi, the github is summersweet-software/wxcss. NOT skrulcik/wxcss.
 > the skrulcik repository is extremely old and is not related to this project.
 
-Wxcss is a very basic package that adds a handful of helper methods that allow you to style widgets using css.
+Wxcss is a very basic package that adds a handful of helper methods that allow you to style widgets using css. Currently we support around 33 css properties. More are coming!
 
 ## Why write wxcss?
 
@@ -98,6 +98,9 @@ Window {
   font-weight: heavier;
   font-style: italic;
   text-decoration: underline;
+
+  text-align: start;
+  align-self: start;
 }
 
 TextCtrl,
@@ -142,5 +145,5 @@ Window.some-class {
 - [ ] float property
 - [ ] ability to set the wx.EXPAND flag via the `resize` css property
 - [ ] `inherit` value
-- [ ] text alignment
+- [x] text alignment
 - [x] set proportion using `flex` property

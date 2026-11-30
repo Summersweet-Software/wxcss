@@ -1,7 +1,7 @@
-border-style-top
+border-top-style
 ==================
 
-The :code:`border-style-top` property works by setting :py:const:`wx.TOP | wx.BORDER_SIMPLE` flag for the given window.
+The :code:`border-top-style` property works by setting :py:const:`wx.TOP | wx.BORDER_SIMPLE` flag for the given window.
 It currently only supports :code:`px` units.
 
 Supported Styles
@@ -19,5 +19,5 @@ How To Use
 .. code-block:: css
 
     TextCtrl {
-        border-style-top: solid;
+        border-top-style: solid;
     }
