@@ -4,6 +4,9 @@ Window {
     font-family: papyrus;
     /* font-weight: extra-bold; */
     /* padding: 105px; */
+    /* margin: 10px; */
+    padding: 10px;
+    /* margin-left: 0px; */
     /* margin-left:100px; */
 }
 
@@ -27,9 +30,11 @@ StaticText {
 TextCtrl.fingus {
     content: "Sunkle";
     /* margin-left: 50px; */
-    margin-left: 100px;
-    border-width: 50px;
-    border-style: solid;
+    /* margin-top: 15px; */
+    /* margin-left: 80px; */
+    width: 100px;
+    /* border-width: 50px; */
+    /* border-style: solid; */
 }
 
 /*classes and class element selectors are allowed. Combinators are not supported :( */
@@ -42,7 +47,7 @@ Window.some-class.class2 {
     max-height: 100px;
     height: 80px;
 
-    border-width: 15px;
+    /* border-width: 15px; */
 }
 
 * {
