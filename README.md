@@ -121,6 +121,8 @@ StaticText {
   padding-right: 12px;
   padding-top: 10px;
   padding-bottom: 7px;
+
+  object-fit: expand;
 }
 
 /*classes and class element selectors are allowed. Combinators are not supported :( */
@@ -142,10 +144,11 @@ Window.some-class {
 
 - [x] faster margins and padding
 - [x] directional padding
-- [ ] float property
-- [ ] ability to set the wx.EXPAND flag via the `resize` css property
+- [ ] `float` property
+- [x] ability to set the wx.EXPAND flag via the `object-fit` css property
 - [ ] `inherit` value
 - [x] text alignment
 - [x] set proportion using `flex` property
 - [ ] additional flags for certain windows. Example `--notebook-flags: fixed-width top;` (applies `NB_FIXEDWIDTH` and `NB_TOP`)
 - [ ] keep track of and implement variables.
+- [ ] allow for calculations

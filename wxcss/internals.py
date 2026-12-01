@@ -124,6 +124,18 @@ _ALIGNMENT_MAP = {
     "centre-vertical": wx.ALIGN_CENTER_VERTICAL,
 }
 
+_OBJECT_FIT_MAP = {
+    "cover": wx.EXPAND,
+    "expand": wx.EXPAND,
+    "contain": wx.SHAPED,
+    "shaped": wx.SHAPED,
+    "min": wx.FIXED_MINSIZE,
+    "minsize": wx.FIXED_MINSIZE,
+    "fixed": wx.FIXED_MINSIZE,
+    "reserve": wx.RESERVE_SPACE_EVEN_IF_HIDDEN,
+    "maximize": wx.RESERVE_SPACE_EVEN_IF_HIDDEN,
+}
+
 
 class WxCssAutoCreated(NamedTuple):
     created_for: wx.Window
@@ -543,6 +555,26 @@ class ApplicationFunctions:
                 | _ALIGNMENT_MAP[value[0].value]
             )
 
+    @simple_application_spec(Value)
+    @staticmethod
+    def apply_object_fit(window: wx.Window, value: tuple[Value]):
+        sizer = window.GetParent().GetSizer()
+        if sizer is None:
+            return
+
+        if value[0].value not in _OBJECT_FIT_MAP.keys():
+            raise ValueError("Invalid object-fit value.")
+
+        mask = (
+            wx.EXPAND | wx.SHAPED | wx.FIXED_MINSIZE | wx.RESERVE_SPACE_EVEN_IF_HIDDEN
+        )
+
+        for c, item in find_sizer_item(sizer, window):
+            if value[0].value == "none":
+                item.SetFlag(item.GetFlag() & ~(mask))
+            else:
+                item.SetFlag(item.GetFlag() & ~(mask) | _OBJECT_FIT_MAP[value[0].value])
+
     _mapping = {
         "background-color": apply_background_color,
         "color": apply_foreground_color,
@@ -577,6 +609,7 @@ class ApplicationFunctions:
         "flex": apply_flex,
         "align-self": apply_align_self,
         "text-align": apply_text_align,
+        "object-fit": apply_object_fit,
     }
 
 
